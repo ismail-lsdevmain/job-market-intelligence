@@ -1,0 +1,5 @@
+[
+  {"guid": "example-1", "title": "Data Analyst", "applicationLink": "https://example.org/jobs"},
+  {"guid": "example-2", "title": "Web Developer", "applicationLink": "https://example.org/jobs"},
+  {"guid": "example-1", "title": "Data Analyst", "applicationLink": "https://example.org/jobs"}
+]

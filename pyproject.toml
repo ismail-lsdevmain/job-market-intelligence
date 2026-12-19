@@ -1,0 +1,14 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "job-market-intelligence"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "Tools for comparing skills across remote job listings"
+readme = "README.md"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_market"]
