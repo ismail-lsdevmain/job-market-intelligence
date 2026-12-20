@@ -4,7 +4,7 @@ Which skills show up together in remote job listings? The first step is getting
 the job count right. A company can send applicants for several roles to the
 same careers page, and one listing can appear in several searches.
 
-The current command checks a local JSON array and counts distinct listing
+The command checks a local JSON array or searches Himalayas and counts distinct listing
 IDs (`guid`). It leaves the input unchanged. The sample contains two jobs
 with the same application link and one repeated listing.
 
@@ -26,5 +26,20 @@ before rerunning the tests.
 
 The package uses the Python standard library at runtime. Installation needs
 Hatchling to build the wheel. Keep downloaded listings under the ignored
-`data/` directory. The sample is synthetic. Live collection and analysis
-are planned.
+`data/` directory. The sample is synthetic.
+
+## Search remote jobs
+
+```sh
+python -m job_market --search "data analyst" --pages 2
+```
+
+The [Himalayas API](https://himalayas.app/api) returns numbered search pages.
+The default is one page. The command accepts up to ten, waits 1.5 seconds
+between requests and stops at an empty page or the reported total.
+An empty search prints a message and exits successfully.
+
+Counts cover only the pages fetched. Repeated IDs count once in the distinct
+total. Live results can change between requests. The query goes to Himalayas
+and the returned listings stay in memory. Network errors and unexpected page
+offsets stop the command without reporting a partial count.
