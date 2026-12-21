@@ -35,7 +35,7 @@ python -m job_market --search "data analyst" --pages 2
 ```
 
 The [Himalayas API](https://himalayas.app/api) returns numbered search pages.
-The default is one page. The command accepts up to ten, waits 1.5 seconds
+Each search defaults to one page. The command accepts up to ten per term, waits 1.5 seconds
 between requests and stops at an empty page or the reported total.
 An empty search prints a message and exits successfully.
 
@@ -43,3 +43,18 @@ Counts cover only the pages fetched. Repeated IDs count once in the distinct
 total. Live results can change between requests. The query goes to Himalayas
 and the returned listings stay in memory. Network errors and unexpected page
 offsets stop the command without reporting a partial count.
+
+### Combine searches
+
+```sh
+python -m job_market --search "data analyst" --search "data scientist" --pages 2
+```
+
+This requests up to four pages. Each term starts at page one. Repeating the
+same term after trimming whitespace makes no extra requests. An empty result
+for one term does not stop the others.
+
+The row count includes repeated listings. For the distinct count,
+`unique_listings` keeps the first record for each whitespace-trimmed GUID.
+Two jobs pointing to the same careers page still count separately if their
+GUIDs differ. Reposts with new IDs can therefore count more than once.
