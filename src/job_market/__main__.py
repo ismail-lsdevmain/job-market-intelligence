@@ -2,7 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .himalayas import search
+from .himalayas import search_many
 from .listings import listing_ids
 
 
@@ -10,8 +10,8 @@ def main():
     parser = argparse.ArgumentParser(description="Count distinct job listings")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("path", type=Path, nargs="?", help="Local JSON array")
-    source.add_argument("--search", help="Search Himalayas for remote jobs")
-    parser.add_argument("--pages", type=int, help="Fetch up to 10 pages (default 1)")
+    source.add_argument("--search", action="append", help="Repeat to combine searches")
+    parser.add_argument("--pages", type=int, help="Fetch up to 10 pages per term (default 1)")
     args = parser.parse_args()
     try:
         if args.path is not None:
@@ -19,7 +19,7 @@ def main():
                 parser.error("--pages requires --search")
             rows = json.loads(args.path.read_text(encoding="utf-8"))
         else:
-            rows = search(args.search, 1 if args.pages is None else args.pages)
+            rows = search_many(args.search, 1 if args.pages is None else args.pages)
             if not rows:
                 print("No matching listings")
                 return

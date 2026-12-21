@@ -5,6 +5,7 @@ import time
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
+REQUEST_DELAY = 1.5
 SEARCH_URL = "https://himalayas.app/jobs/api/search"
 
 
@@ -24,7 +25,7 @@ def search(query: str, pages: int) -> list[dict]:
     rows = []
     for page in range(1, pages + 1):
         if page > 1:
-            time.sleep(1.5)
+            time.sleep(REQUEST_DELAY)
         data = fetch_page(query, page)
         if not isinstance(data, dict) or not isinstance(data.get("jobs"), list):
             raise ValueError(f"Missing jobs array on page {page}")
@@ -37,4 +38,18 @@ def search(query: str, pages: int) -> list[dict]:
         total = data.get("totalCount")
         if isinstance(total, int) and len(rows) >= total:
             break
+    return rows
+
+
+def search_many(queries: list[str], pages: int) -> list[dict]:
+    """Collect rows before deduplication so the caller can report overlap."""
+    terms = list(dict.fromkeys(query.strip() for query in queries))
+    if not terms or "" in terms:
+        raise ValueError("Enter a search term")
+
+    rows = []
+    for index, term in enumerate(terms):
+        if index:
+            time.sleep(REQUEST_DELAY)
+        rows.extend(search(term, pages))
     return rows
