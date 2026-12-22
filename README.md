@@ -58,3 +58,24 @@ The row count includes repeated listings. For the distinct count,
 `unique_listings` keeps the first record for each whitespace-trimmed GUID.
 Two jobs pointing to the same careers page still count separately if their
 GUIDs differ. Reposts with new IDs can therefore count more than once.
+
+## Prepare listings for analysis
+
+Add `--clean-json` to either input mode to print a JSON array instead of counts.
+
+```sh
+python -m job_market examples/listings.json --clean-json
+mkdir -p data
+python -m job_market --search "data analyst" --clean-json > data/analysts.json
+```
+
+The export keeps the first row per GUID, including its own description. It
+retains the title, company name and slug, extracts text from HTML descriptions
+and converts publication timestamps to UTC dates. Missing employer fields
+and dates become `null`. Missing descriptions become empty strings. No role
+or skill labels are inferred at this stage.
+
+An empty search prints `[]`. Invalid IDs, blank titles and malformed dates
+stop the export before it prints any rows. Use a fresh output filename because
+shell redirection truncates existing files even if the command fails.
+Keep the resulting files local under the ignored `data/` directory.
