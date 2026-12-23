@@ -20,7 +20,7 @@ python -m job_market examples/listings.json
 python -m unittest discover -s tests
 ```
 
-The sample prints `3 rows, 2 distinct listing IDs`. Empty arrays and missing
+The sample prints `3 rows, 2 distinct listing IDs`. Empty arrays are accepted only in summary mode. Missing
 or blank IDs produce an error. After editing the source, reinstall the package
 before rerunning the tests.
 
@@ -79,3 +79,22 @@ An empty search prints `[]`. Invalid IDs, blank titles and malformed dates
 stop the export before it prints any rows. Use a fresh output filename because
 shell redirection truncates existing files even if the command fails.
 Keep the resulting files local under the ignored `data/` directory.
+
+## Check coverage before comparing skills
+
+Run these commands on the original input. The cleaned export uses different field names.
+
+```sh
+python -m job_market examples/listings.json --summary
+python -m job_market --search "data analyst" --summary
+```
+
+The JSON report counts each GUID once. Check how many descriptions are missing
+before interpreting a low skill count. A blank description tells us nothing
+about the requirements. Compare `largest_company_count` with `listings` to see
+how much one employer contributes. Different slugs can represent the same
+employer. Jobs without a slug stay in the total but are excluded from employer
+counts. Likewise, `by_month` uses known UTC publication dates only.
+
+An empty array or search returns zero counts and an empty month map in summary
+mode. The months describe the fetched sample and cannot establish hiring trends.
