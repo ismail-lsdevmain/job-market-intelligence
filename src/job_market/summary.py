@@ -1,5 +1,7 @@
 from collections import Counter
 
+from .skills import skill_counts
+
 
 def summarize(jobs: list[dict]) -> dict:
     """Profile cleaned listings after GUID deduplication."""
@@ -13,4 +15,5 @@ def summarize(jobs: list[dict]) -> dict:
         "distinct_company_slugs": len(companies),
         "largest_company_count": max(companies.values(), default=0),
         "by_month": dict(sorted(months.items())),
+        **skill_counts(jobs),
     }

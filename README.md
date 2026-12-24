@@ -98,3 +98,16 @@ counts. Likewise, `by_month` uses known UTC publication dates only.
 
 An empty array or search returns zero counts and an empty month map in summary
 mode. The months describe the fetched sample and cannot establish hiring trends.
+
+### Which skills appear together?
+
+The same `--summary` command reports how many distinct listings mention each
+skill and each pair of skills. A description mentioning Python twice and SQL
+once contributes one Python listing, one SQL listing and one Python–SQL pair.
+Pairs are ordered by count, then alphabetically. Empty results have zero
+matched listings, an empty counts object and an empty pair list.
+
+Only cleaned descriptions are scanned. The [dictionary](src/job_market/skills.py)
+combines aliases such as PowerBI and Power BI. It skips unknown terms and can
+misread ordinary words such as “react”. Mentions include optional and negated
+skills. Use these counts to explore the sample, not to infer requirements.
