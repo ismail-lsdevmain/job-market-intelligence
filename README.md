@@ -111,3 +111,32 @@ Only cleaned descriptions are scanned. The [dictionary](src/job_market/skills.py
 combines aliases such as PowerBI and Power BI. It skips unknown terms and can
 misread ordinary words such as “react”. Mentions include optional and negated
 skills. Use these counts to explore the sample, not to infer requirements.
+
+## Compare role predictions
+
+Use Python 3.12 for the tested ML setup. The standard CLI still works without
+scikit-learn. In the activated environment, run
+
+```sh
+python -m pip install '.[ml]'
+python -m unittest discover -s tests
+python -m job_market --search "data analyst" --search "data scientist" --predict "Build SQL dashboards for sales teams"
+```
+
+You can replace both searches with a path to a raw JSON array. The command
+fits three models in memory and prints training counts and one prediction
+per model. Only the search terms go to Himalayas. An empty search returns
+the usual message. Training needs at least two represented roles.
+
+Title rules label data analysts, data scientists, ML engineers, frontend
+developers and full-stack developers. Ambiguous and unmatched titles are
+skipped. Recognized role phrases are stripped from descriptions and the
+query. Text needs at least one two-character word. Other title clues and
+employer boilerplate can remain. Labels are inferred and may be wrong.
+
+The majority baseline always predicts the most common training role.
+Multinomial Naive Bayes and class-balanced logistic regression each learn
+a TF-IDF vocabulary from descriptions. Unseen words are ignored, so even
+an entirely unfamiliar query can receive a prediction. No winner is
+selected. These are fit and prediction checks on a changing sample.
+Accuracy requires evaluation on held-out employers.
