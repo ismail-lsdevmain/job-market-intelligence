@@ -17,6 +17,7 @@ def main():
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--summary", action="store_true", help="Report coverage by month and employer")
     output.add_argument("--clean-json", action="store_true", help="Print normalized listings")
+    output.add_argument("--predict", metavar="DESCRIPTION", help="Compare role baselines")
     args = parser.parse_args()
     try:
         if args.path is not None:
@@ -29,9 +30,19 @@ def main():
                 print("[]" if args.clean_json else "No matching listings")
                 return
         jobs = {} if args.summary and rows == [] else unique_listings(rows)
-        if args.clean_json or args.summary:
+        if args.clean_json or args.summary or args.predict is not None:
             cleaned = [clean_listing(job) for job in jobs.values()]
-            print(json.dumps(summarize(cleaned) if args.summary else cleaned))
+            if args.predict is not None:
+                try:
+                    from .baselines import predict
+                except ModuleNotFoundError as error:
+                    if error.name != "sklearn":
+                        raise
+                    parser.error("Install the ML dependencies with python -m pip install '.[ml]'")
+                result = predict(cleaned, args.predict)
+            else:
+                result = summarize(cleaned) if args.summary else cleaned
+            print(json.dumps(result))
             return
     except (OSError, ValueError) as error:
         parser.error(str(error))
