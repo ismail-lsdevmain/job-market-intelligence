@@ -140,3 +140,28 @@ a TF-IDF vocabulary from descriptions. Unseen words are ignored, so even
 an entirely unfamiliar query can receive a prediction. No winner is
 selected. These are fit and prediction checks on a changing sample.
 Accuracy requires evaluation on held-out employers.
+
+## Evaluate on unseen employers
+
+With the ML extra installed, run
+
+```sh
+python -m job_market --search "data analyst" --search "data scientist" --pages 2 --evaluate
+```
+
+Evaluation starts with the same title rules as prediction. It drops rows
+without a company slug and keeps the lowest GUID for each identical
+lowercased feature text. The excluded count covers all these filters after
+GUID deduplication. Company slugs are grouped without regard to case.
+Three GroupKFold splits hold each employer out once. Each training split
+must contain every role. TF-IDF is fit separately inside each split.
+
+Accuracy and macro F1 use pooled out-of-fold predictions. The leader has the
+highest unrounded macro F1, weighting each role equally. Exact ties favor
+the majority baseline, then Naive Bayes, then logistic regression. This
+comparison leaves the three-model prediction command unchanged.
+
+The same folds determine the ranking and the reported scores. An independent
+test set is still needed to estimate the selected model's performance.
+Different slugs for one employer, near-duplicate templates and title-derived
+labels can distort results. Search results change over time.
