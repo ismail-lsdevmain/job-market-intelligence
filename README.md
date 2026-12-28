@@ -165,3 +165,18 @@ The same folds determine the ranking and the reported scores. An independent
 test set is still needed to estimate the selected model's performance.
 Different slugs for one employer, near-duplicate templates and title-derived
 labels can distort results. Search results change over time.
+
+## Dashboard
+
+From the repository root run `cd web && npm ci && npm run dev` with Node 24.
+Use `npm run build` inside web for a static build with relative asset URLs.
+The bundled snapshot contains aggregates only. To refresh it from the root
+with the ML extra installed, run `python -m job_market.snapshot`. This fetches
+two pages per query and replaces web/report.json. Review terms before sharing.
+
+Skill counts include every distinct listing. The classifier selector shows
+held-out counts for eligible listings only. Both axes follow `matrix_order`.
+Rows are title-derived labels and columns are predictions. The explanatory
+terms always describe logistic regression refit on all eligible examples.
+For binary models the first class uses the negated coefficients. These words
+describe associations with a class and cannot explain an individual error.

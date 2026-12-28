@@ -37,3 +37,13 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(report["roles"], {"Data Analyst": 3, "Data Scientist": 3})
         self.assertEqual(report["leader"], "naive_bayes")
         self.assertEqual(report["scores"]["logistic"]["macro_f1"], 1)
+        self.assertEqual(report["matrix_order"], ["Data Analyst", "Data Scientist"])
+        self.assertEqual(report["scores"]["majority"]["confusion"], [[3, 0], [3, 0]])
+        self.assertIn("sql", report["logistic_terms"]["Data Analyst"])
+        self.assertEqual(report["logistic_terms"]["Data Scientist"], ["python"])
+
+    def test_multiclass_terms(self):
+        from job_market.evaluation import logistic_terms
+
+        terms = logistic_terms(["sql", "python", "react"], ["A", "B", "C"])
+        self.assertEqual(terms, {"A": ["sql"], "B": ["python"], "C": ["react"]})

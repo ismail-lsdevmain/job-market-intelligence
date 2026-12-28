@@ -8,3 +8,4 @@ dist/
 data/
 models/
 *.local
+node_modules/
