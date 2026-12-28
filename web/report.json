@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-28",
+  "queries": [
+    "data analyst",
+    "data scientist"
+  ],
+  "listings": 80,
+  "skills": {
+    "AWS": 15,
+    "Azure": 11,
+    "C++": 1,
+    "Git": 5,
+    "JavaScript": 1,
+    "Node.js": 1,
+    "Pandas": 9,
+    "Power BI": 16,
+    "Python": 47,
+    "React": 2,
+    "SQL": 41,
+    "Scikit-learn": 6,
+    "Tableau": 18,
+    "TypeScript": 1
+  },
+  "evaluation": {
+    "excluded": 21,
+    "employers": 57,
+    "roles": {
+      "Data Scientist": 39,
+      "Data Analyst": 20
+    },
+    "scores": {
+      "majority": {
+        "confusion": [
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            39
+          ]
+        ],
+        "accuracy": 0.6610169491525424,
+        "macro_f1": 0.3979591836734694
+      },
+      "naive_bayes": {
+        "confusion": [
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            39
+          ]
+        ],
+        "accuracy": 0.6610169491525424,
+        "macro_f1": 0.3979591836734694
+      },
+      "logistic": {
+        "confusion": [
+          [
+            15,
+            5
+          ],
+          [
+            2,
+            37
+          ]
+        ],
+        "accuracy": 0.8813559322033898,
+        "macro_f1": 0.8621955288621955
+      }
+    },
+    "matrix_order": [
+      "Data Analyst",
+      "Data Scientist"
+    ],
+    "logistic_terms": {
+      "Data Analyst": [
+        "data",
+        "reporting",
+        "de",
+        "financial",
+        "bi"
+      ],
+      "Data Scientist": [
+        "learning",
+        "machine",
+        "science",
+        "the",
+        "of"
+      ]
+    },
+    "leader": "logistic"
+  }
+}
