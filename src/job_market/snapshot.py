@@ -21,6 +21,7 @@ def main():
         "queries": queries,
         "listings": len(jobs),
         "skills": summary["skill_counts"],
+        "pairs": [[*item["skills"], item["count"]] for item in summary["skill_pairs"]],
         "evaluation": evaluate(jobs),
     }
     Path("web/report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

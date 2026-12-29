@@ -180,3 +180,12 @@ Rows are title-derived labels and columns are predictions. The explanatory
 terms always describe logistic regression refit on all eligible examples.
 For binary models the first class uses the negated coefficients. These words
 describe associations with a class and cannot explain an individual error.
+
+Under **Skill mentions**, choose a skill to see what else appears alongside
+it. Each percentage uses the number of distinct listings mentioning the
+selected skill. With **All listings**, the denominator includes descriptions
+with no tracked skills. Searching narrows the displayed rows only. Shares
+can add up to more than 100% because one job can mention several skills.
+The model comparison stays on the full eligible sample.
+
+Run `node --test overlap.test.mjs` from web to check the chart calculations.

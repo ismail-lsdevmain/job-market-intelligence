@@ -1,29 +1,311 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "queries": [
     "data analyst",
     "data scientist"
   ],
   "listings": 80,
   "skills": {
-    "AWS": 15,
-    "Azure": 11,
+    "AWS": 16,
+    "Azure": 12,
     "C++": 1,
-    "Git": 5,
-    "JavaScript": 1,
+    "Git": 4,
+    "JavaScript": 2,
     "Node.js": 1,
-    "Pandas": 9,
-    "Power BI": 16,
+    "Pandas": 10,
+    "Power BI": 17,
     "Python": 47,
     "React": 2,
-    "SQL": 41,
+    "SQL": 42,
     "Scikit-learn": 6,
-    "Tableau": 18,
+    "Tableau": 19,
     "TypeScript": 1
   },
+  "pairs": [
+    [
+      "Python",
+      "SQL",
+      33
+    ],
+    [
+      "AWS",
+      "Python",
+      16
+    ],
+    [
+      "Power BI",
+      "SQL",
+      16
+    ],
+    [
+      "SQL",
+      "Tableau",
+      16
+    ],
+    [
+      "Power BI",
+      "Tableau",
+      15
+    ],
+    [
+      "AWS",
+      "SQL",
+      13
+    ],
+    [
+      "Python",
+      "Tableau",
+      13
+    ],
+    [
+      "Azure",
+      "Python",
+      12
+    ],
+    [
+      "Power BI",
+      "Python",
+      12
+    ],
+    [
+      "AWS",
+      "Azure",
+      10
+    ],
+    [
+      "Pandas",
+      "Python",
+      10
+    ],
+    [
+      "Azure",
+      "SQL",
+      9
+    ],
+    [
+      "Pandas",
+      "SQL",
+      8
+    ],
+    [
+      "AWS",
+      "Tableau",
+      6
+    ],
+    [
+      "Azure",
+      "Tableau",
+      6
+    ],
+    [
+      "Python",
+      "Scikit-learn",
+      6
+    ],
+    [
+      "AWS",
+      "Pandas",
+      5
+    ],
+    [
+      "Azure",
+      "Power BI",
+      5
+    ],
+    [
+      "AWS",
+      "Power BI",
+      4
+    ],
+    [
+      "Git",
+      "Python",
+      4
+    ],
+    [
+      "Pandas",
+      "Scikit-learn",
+      4
+    ],
+    [
+      "SQL",
+      "Scikit-learn",
+      4
+    ],
+    [
+      "AWS",
+      "Scikit-learn",
+      3
+    ],
+    [
+      "Git",
+      "SQL",
+      3
+    ],
+    [
+      "Pandas",
+      "Tableau",
+      3
+    ],
+    [
+      "Azure",
+      "Pandas",
+      2
+    ],
+    [
+      "Azure",
+      "Scikit-learn",
+      2
+    ],
+    [
+      "Git",
+      "Scikit-learn",
+      2
+    ],
+    [
+      "JavaScript",
+      "Python",
+      2
+    ],
+    [
+      "JavaScript",
+      "SQL",
+      2
+    ],
+    [
+      "Pandas",
+      "Power BI",
+      2
+    ],
+    [
+      "Python",
+      "React",
+      2
+    ],
+    [
+      "React",
+      "SQL",
+      2
+    ],
+    [
+      "AWS",
+      "Git",
+      1
+    ],
+    [
+      "AWS",
+      "Node.js",
+      1
+    ],
+    [
+      "AWS",
+      "React",
+      1
+    ],
+    [
+      "AWS",
+      "TypeScript",
+      1
+    ],
+    [
+      "Azure",
+      "Git",
+      1
+    ],
+    [
+      "C++",
+      "Python",
+      1
+    ],
+    [
+      "C++",
+      "SQL",
+      1
+    ],
+    [
+      "Git",
+      "Pandas",
+      1
+    ],
+    [
+      "JavaScript",
+      "Pandas",
+      1
+    ],
+    [
+      "JavaScript",
+      "Power BI",
+      1
+    ],
+    [
+      "JavaScript",
+      "React",
+      1
+    ],
+    [
+      "JavaScript",
+      "Tableau",
+      1
+    ],
+    [
+      "Node.js",
+      "Pandas",
+      1
+    ],
+    [
+      "Node.js",
+      "Python",
+      1
+    ],
+    [
+      "Node.js",
+      "SQL",
+      1
+    ],
+    [
+      "Pandas",
+      "React",
+      1
+    ],
+    [
+      "Pandas",
+      "TypeScript",
+      1
+    ],
+    [
+      "Python",
+      "TypeScript",
+      1
+    ],
+    [
+      "React",
+      "Scikit-learn",
+      1
+    ],
+    [
+      "React",
+      "TypeScript",
+      1
+    ],
+    [
+      "SQL",
+      "TypeScript",
+      1
+    ],
+    [
+      "Scikit-learn",
+      "Tableau",
+      1
+    ],
+    [
+      "Scikit-learn",
+      "TypeScript",
+      1
+    ]
+  ],
   "evaluation": {
     "excluded": 21,
-    "employers": 57,
+    "employers": 54,
     "roles": {
       "Data Scientist": 39,
       "Data Analyst": 20
@@ -60,16 +342,16 @@
       "logistic": {
         "confusion": [
           [
-            15,
-            5
+            16,
+            4
           ],
           [
             2,
             37
           ]
         ],
-        "accuracy": 0.8813559322033898,
-        "macro_f1": 0.8621955288621955
+        "accuracy": 0.8983050847457628,
+        "macro_f1": 0.8835526315789474
       }
     },
     "matrix_order": [
@@ -79,17 +361,17 @@
     "logistic_terms": {
       "Data Analyst": [
         "data",
-        "reporting",
-        "de",
         "financial",
-        "bi"
+        "crime",
+        "reporting",
+        "de"
       ],
       "Data Scientist": [
         "learning",
         "machine",
         "science",
         "the",
-        "of"
+        "models"
       ]
     },
     "leader": "logistic"

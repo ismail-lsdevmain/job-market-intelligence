@@ -1,3 +1,4 @@
+import { overlap } from "./overlap.mjs";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import data from "./report.json";
@@ -17,7 +18,6 @@ const names = {
   logistic: "Logistic regression",
 };
 const percent = (x) => (100 * x).toFixed(1) + "%";
-const skills = Object.entries(data.skills).sort((a, b) => b[1] - a[1]);
 
 function Comparison() {
   const [model, select] = useState(leader);
@@ -77,6 +77,53 @@ function Comparison() {
     </section>
   );
 }
+function Skills() {
+  const [selected, setSelected] = useState("");
+  const [search, setSearch] = useState("");
+  const { total, rows } = overlap(data, selected, search);
+  return (
+    <section>
+      <h2>Skill mentions</h2>
+      <p>Explore skills listed together in the same description.</p>
+      <label>
+        Listings with
+        <select
+          value={selected}
+          onChange={(e) => {
+            setSelected(e.target.value);
+            setSearch("");
+          }}
+        >
+          <option value="">All listings</option>
+          {Object.keys(data.skills).map((skill) => (
+            <option key={skill}>{skill}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Find a skill
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </label>
+      <p role="status">
+        {total} listings{selected && " mentioning " + selected} · {rows.length}{" "}
+        {selected ? "other skills" : "skills"}
+      </p>
+      {!rows.length && <p>No matching skills. Try a different filter.</p>}
+      {rows.map(({ name, count, share }) => (
+        <div className="bar" key={name}>
+          <span>{name}</span>
+          <meter aria-label={name} min="0" max="1" value={share} />
+          <b>{count}</b>
+          <span>{percent(share)}</span>
+        </div>
+      ))}
+    </section>
+  );
+}
 function Dashboard() {
   return (
     <main>
@@ -87,23 +134,7 @@ function Dashboard() {
       <h1>Remote data roles</h1>
       <p>Himalayas searches · {data.queries.join(" / ")}</p>
       <div className="grid">
-        <section>
-          <h2>Skill mentions</h2>
-          <p>Top eight by number of listings · {data.listings} total</p>
-          {skills.length === 0 && <p>No tracked skills found.</p>}
-          {skills.slice(0, 8).map(([skill, count]) => (
-            <div className="bar" key={skill}>
-              <span>{skill}</span>
-              <meter
-                aria-label={skill}
-                min="0"
-                max={data.listings}
-                value={count}
-              />
-              <b>{count}</b>
-            </div>
-          ))}
-        </section>
+        <Skills />
         <Comparison />
       </div>
       <section>
