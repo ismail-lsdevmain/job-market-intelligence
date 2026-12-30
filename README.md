@@ -189,3 +189,21 @@ can add up to more than 100% because one job can mention several skills.
 The model comparison stays on the full eligible sample.
 
 Run `node --test overlap.test.mjs` from web to check the chart calculations.
+
+### Try a role prediction
+
+Enter responsibilities in the dashboard to compare Data Analyst and Data
+Scientist locally. Refreshing the snapshot also fits a separate class-balanced
+logistic regression on title-labeled descriptions containing at least one
+word from a fixed vocabulary. The browser uses raw term counts, stored IDF
+weights and L2 normalization. It returns the second class for a positive
+decision score and the first otherwise. Without any weighted matches it
+abstains. If either class is missing, the preview is disabled.
+
+This compact model is independent of the leaderboard. Its accuracy has not
+been measured on held-out employers. A single word can determine the result
+and unrelated jobs can still receive a label. Matched terms may support
+either class. The browser sends no description to a prediction service.
+
+With Node 24 and the ML extra installed, the Python test suite checks
+JavaScript predictions and decision scores against scikit-learn.

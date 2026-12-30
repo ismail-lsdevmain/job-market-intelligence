@@ -118,3 +118,14 @@ input {
 .grid {
   align-items: start;
 }
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #82958d;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0 14px;
+  font: inherit;
+  color: inherit;
+}
