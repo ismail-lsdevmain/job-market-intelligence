@@ -1,24 +1,24 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "queries": [
     "data analyst",
     "data scientist"
   ],
   "listings": 80,
   "skills": {
-    "AWS": 16,
+    "AWS": 15,
     "Azure": 12,
     "C++": 1,
-    "Git": 4,
-    "JavaScript": 2,
+    "Git": 5,
+    "JavaScript": 1,
     "Node.js": 1,
-    "Pandas": 10,
-    "Power BI": 17,
+    "Pandas": 9,
+    "Power BI": 15,
     "Python": 47,
     "React": 2,
-    "SQL": 42,
+    "SQL": 40,
     "Scikit-learn": 6,
-    "Tableau": 19,
+    "Tableau": 17,
     "TypeScript": 1
   },
   "pairs": [
@@ -30,51 +30,46 @@
     [
       "AWS",
       "Python",
-      16
-    ],
-    [
-      "Power BI",
-      "SQL",
-      16
-    ],
-    [
-      "SQL",
-      "Tableau",
-      16
-    ],
-    [
-      "Power BI",
-      "Tableau",
       15
     ],
     [
-      "AWS",
+      "Power BI",
       "SQL",
-      13
+      14
     ],
     [
-      "Python",
+      "SQL",
+      "Tableau",
+      14
+    ],
+    [
+      "Power BI",
       "Tableau",
       13
     ],
     [
+      "AWS",
+      "SQL",
+      12
+    ],
+    [
       "Azure",
       "Python",
+      12
+    ],
+    [
+      "Python",
+      "Tableau",
       12
     ],
     [
       "Power BI",
       "Python",
-      12
+      11
     ],
     [
       "AWS",
       "Azure",
-      10
-    ],
-    [
-      "Pandas",
-      "Python",
       10
     ],
     [
@@ -84,8 +79,13 @@
     ],
     [
       "Pandas",
+      "Python",
+      9
+    ],
+    [
+      "Pandas",
       "SQL",
-      8
+      7
     ],
     [
       "AWS",
@@ -113,13 +113,18 @@
       5
     ],
     [
+      "Git",
+      "Python",
+      5
+    ],
+    [
       "AWS",
       "Power BI",
       4
     ],
     [
       "Git",
-      "Python",
+      "SQL",
       4
     ],
     [
@@ -138,43 +143,23 @@
       3
     ],
     [
+      "Azure",
+      "Pandas",
+      2
+    ],
+    [
+      "Azure",
+      "Scikit-learn",
+      2
+    ],
+    [
       "Git",
-      "SQL",
-      3
+      "Scikit-learn",
+      2
     ],
     [
       "Pandas",
       "Tableau",
-      3
-    ],
-    [
-      "Azure",
-      "Pandas",
-      2
-    ],
-    [
-      "Azure",
-      "Scikit-learn",
-      2
-    ],
-    [
-      "Git",
-      "Scikit-learn",
-      2
-    ],
-    [
-      "JavaScript",
-      "Python",
-      2
-    ],
-    [
-      "JavaScript",
-      "SQL",
-      2
-    ],
-    [
-      "Pandas",
-      "Power BI",
       2
     ],
     [
@@ -229,12 +214,7 @@
     ],
     [
       "JavaScript",
-      "Pandas",
-      1
-    ],
-    [
-      "JavaScript",
-      "Power BI",
+      "Python",
       1
     ],
     [
@@ -244,7 +224,7 @@
     ],
     [
       "JavaScript",
-      "Tableau",
+      "SQL",
       1
     ],
     [
@@ -260,6 +240,11 @@
     [
       "Node.js",
       "SQL",
+      1
+    ],
+    [
+      "Pandas",
+      "Power BI",
       1
     ],
     [
@@ -305,7 +290,7 @@
   ],
   "evaluation": {
     "excluded": 21,
-    "employers": 54,
+    "employers": 55,
     "roles": {
       "Data Scientist": 39,
       "Data Analyst": 20
@@ -362,18 +347,191 @@
       "Data Analyst": [
         "data",
         "financial",
-        "crime",
         "reporting",
+        "client",
         "de"
       ],
       "Data Scientist": [
         "learning",
         "machine",
         "science",
-        "the",
-        "models"
+        "models",
+        "the"
       ]
     },
     "leader": "logistic"
+  },
+  "browser": {
+    "roles": [
+      "Data Analyst",
+      "Data Scientist"
+    ],
+    "bias": -0.29898721154995916,
+    "terms": {
+      "analytics": [
+        1.6143663027,
+        -0.3955591845
+      ],
+      "dashboards": [
+        2.1151415906,
+        -0.5206310504
+      ],
+      "dashboard": [
+        4.0122615755,
+        0.096877865
+      ],
+      "reports": [
+        1.9753796482,
+        -0.4544968315
+      ],
+      "reporting": [
+        2.1151415906,
+        -1.0030525986
+      ],
+      "metrics": [
+        2.4718165346,
+        -0.3586547667
+      ],
+      "excel": [
+        2.8082887712,
+        -0.4556221486
+      ],
+      "tableau": [
+        2.3382851419,
+        -0.3897681742
+      ],
+      "powerbi": [
+        3.7245795031,
+        0.0963716441
+      ],
+      "sql": [
+        1.5273549257,
+        -0.5481050898
+      ],
+      "queries": [
+        2.8082887712,
+        -0.5596103511
+      ],
+      "stakeholders": [
+        1.5555258027,
+        -0.0766541375
+      ],
+      "visualization": [
+        1.8919980393,
+        -0.1638096845
+      ],
+      "business": [
+        1.3042113744,
+        -0.3502987742
+      ],
+      "insights": [
+        1.3496737485,
+        0.4118516019
+      ],
+      "sales": [
+        4.0122615755,
+        -0.4272386993
+      ],
+      "revenue": [
+        4.0122615755,
+        -0.4282132733
+      ],
+      "kpi": [
+        4.0122615755,
+        0.1113928595
+      ],
+      "forecasting": [
+        3.5014359517,
+        0.2242411938
+      ],
+      "experiments": [
+        2.8082887712,
+        0.2950507849
+      ],
+      "statistics": [
+        1.6451379614,
+        0.5673047152
+      ],
+      "statistical": [
+        1.778669354,
+        0.179003862
+      ],
+      "modeling": [
+        1.9753796482,
+        -0.0824786286
+      ],
+      "models": [
+        1.3042113744,
+        1.1402494297
+      ],
+      "machine": [
+        1.6143663027,
+        1.4217768577
+      ],
+      "learning": [
+        1.5273549257,
+        1.576158468
+      ],
+      "python": [
+        1.2822324677,
+        -0.2061201834
+      ],
+      "pandas": [
+        2.8082887712,
+        0.0069322374
+      ],
+      "numpy": [
+        3.3191143949,
+        0.1414855923
+      ],
+      "pytorch": [
+        3.1649637151,
+        0.3024001614
+      ],
+      "tensorflow": [
+        2.9136492868,
+        0.3364535286
+      ],
+      "algorithms": [
+        2.2205021063,
+        0.8451294387
+      ],
+      "regression": [
+        3.3191143949,
+        0.2011792766
+      ],
+      "classification": [
+        3.3191143949,
+        -0.4695476038
+      ],
+      "prediction": [
+        4.0122615755,
+        0.3322543624
+      ],
+      "predictive": [
+        2.1151415906,
+        0.7033863594
+      ],
+      "training": [
+        3.0314323225,
+        0.1123729164
+      ],
+      "deployment": [
+        2.8082887712,
+        0.4360731862
+      ],
+      "pipelines": [
+        2.2205021063,
+        0.4980414809
+      ],
+      "research": [
+        2.5459245067,
+        0.5305274784
+      ],
+      "optimization": [
+        3.3191143949,
+        0.0714307208
+      ]
+    }
   }
 }

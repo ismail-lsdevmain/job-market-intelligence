@@ -1,3 +1,4 @@
+import RolePreview from "./RolePreview.jsx";
 import { overlap } from "./overlap.mjs";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -137,6 +138,7 @@ function Dashboard() {
         <Skills />
         <Comparison />
       </div>
+      <RolePreview model={data.browser} />
       <section>
         <h2>What influenced logistic regression?</h2>
         <p>
