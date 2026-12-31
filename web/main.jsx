@@ -1,3 +1,4 @@
+import SkillGaps from "./SkillGaps.jsx";
 import RolePreview from "./RolePreview.jsx";
 import { overlap } from "./overlap.mjs";
 import React, { useState } from "react";
@@ -138,6 +139,7 @@ function Dashboard() {
         <Skills />
         <Comparison />
       </div>
+      <SkillGaps roles={data.roleSkills} />
       <RolePreview model={data.browser} />
       <section>
         <h2>What influenced logistic regression?</h2>

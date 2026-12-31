@@ -207,3 +207,17 @@ either class. The browser sends no description to a prediction service.
 
 With Node 24 and the ML extra installed, the Python test suite checks
 JavaScript predictions and decision scores against scikit-learn.
+
+### Compare your skills
+
+Select skills to see the share of tracked mentions they cover for each
+role. A listing mentioning SQL twice and Python once contributes two mentions.
+Selecting SQL covers one of those two. The three most frequent unselected
+skills appear first, with alphabetical ties. Selections reset on reload.
+
+This uses the baseline title and usable text rules after GUID deduplication.
+Unlike employer validation, it includes listings without employer IDs and
+separate listings with identical text. Roles with zero tracked mentions
+show no score. Frequency alone cannot establish a hiring requirement.
+
+Run `node --test *.test.mjs` inside web to check coverage and overlap.

@@ -46,3 +46,14 @@ class BaselineTests(unittest.TestCase):
                 predict(jobs, "SQL")
         with self.assertRaisesRegex(ValueError, "description words"):
             predict(self.jobs, "Data Scientist")
+
+    def test_skill_totals_follow_guid_and_exclude_ambiguous_titles(self):
+        from job_market.snapshot import role_skills
+
+        self.jobs[0]["description"] = "SQL SQL and Python"
+        report = role_skills(self.jobs)
+        self.assertEqual(report["Data Analyst"], {
+            "listings": 2, "skills": {"Python": 1, "SQL": 2},
+        })
+        self.assertEqual(report["Data Scientist"]["skills"], {"Python": 1})
+        self.assertEqual(len(report), 2)

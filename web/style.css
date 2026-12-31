@@ -129,3 +129,27 @@ textarea {
   font: inherit;
   color: inherit;
 }
+.gaps button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #82958d;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  margin: 0 6px 6px 0;
+}
+.gaps button:enabled {
+  cursor: pointer;
+}
+.gaps button[aria-pressed="true"] {
+  background: #12584b;
+  color: white;
+  text-decoration: underline;
+}
+.gaps button:disabled {
+  opacity: 0.6;
+}
+.gaps p {
+  margin-bottom: 10px;
+}
