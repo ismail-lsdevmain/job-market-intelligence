@@ -221,3 +221,24 @@ separate listings with identical text. Roles with zero tracked mentions
 show no score. Frequency alone cannot establish a hiring requirement.
 
 Run `node --test *.test.mjs` inside web to check coverage and overlap.
+
+## Run the project checks
+
+GitHub Actions checks pull requests and pushes to main with Python 3.12 and
+Node 24. To repeat the checks from the repository root in a fresh virtual
+environment on Ubuntu, run
+
+```sh
+python -m pip install '.[ml]' playwright==1.62.0
+python -m pip check
+python -m unittest discover -s tests -v
+(cd web && npm ci && node --test *.test.mjs && npm run build)
+python -m playwright install --with-deps chromium
+python tests/dashboard.py
+```
+
+The browser test serves web/dist on a temporary loopback port. It checks
+the bundled sample, keyboard selection, mobile layout and local predictions.
+It fails on page errors or network requests during interaction. Set
+`CHROMIUM_PATH` to use an existing Chromium executable instead of downloading
+Playwright's browser.
